@@ -1,0 +1,30 @@
+<head>
+    <title>PokéDex - <%= tipoSeleccionado %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link rel="stylesheet" href="/stylesheets/tipo.css">
+</head>
+
+<body>
+    <%- include("partials/header") %>
+
+    <main class="contenedor">
+        <h2>Pokémon de tipo <%= tipoSeleccionado %>
+        </h2>
+
+        <section class="pokemons">
+            <% pokemons.forEach(p=> { %>
+                <article class="cartapokemon">
+                    <a href="/pokemon/<%= p.id %>">
+                        <img src="<%= p.imagen %>" alt="<%= p.nombre %>">
+                        <div class="card-info">
+                            <span class="numero"><%= p.numero %></span>
+                            <h3><%= p.nombre %></h3>
+                        </div>
+                    </a>
+                </article>
+            <% }) %>
+        </section>
+    </main>
+
+    <%- include("partials/footer") %>
+</body>
